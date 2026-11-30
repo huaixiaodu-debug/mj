@@ -256,10 +256,13 @@ final class DoorAPI: ObservableObject {
     }
 
     // MARK: - 开门（单个/批量）
-    func openDoors(_ targets: [Door]) async {
-        guard !targets.isEmpty else { return }
+    /// 返回开门成功的设备 ID 列表（供界面取消勾选）
+    @discardableResult
+    func openDoors(_ targets: [Door]) async -> [Int] {
+        guard !targets.isEmpty else { return [] }
         isBusy = true
         defer { isBusy = false }
+        var successIds: [Int] = []
 
         // 逐个下发（接口不支持逗号批量）。请求本身很快，顺序执行即可。
         for door in targets {
@@ -275,9 +278,11 @@ final class DoorAPI: ObservableObject {
                 let msg = extractJSONString(raw, key: "Message") ?? (ok ? "命令发送成功" : "命令发送失败")
                 if ok {
                     let final = await waitResult(ext: door.ext)
+                    let success = final?.isSuccess ?? false
+                    if success { successIds.append(door.id) }  // 成功才计入，供取消勾选
                     let result = OpResult(
                         doorName: door.name,
-                        success: final?.isSuccess ?? false,
+                        success: success,
                         message: final?.refMsg?.trimmingCharacters(in: .whitespaces) ?? msg,
                         time: final?.commandRecvDt ?? Self.nowString()
                     )
@@ -292,6 +297,7 @@ final class DoorAPI: ObservableObject {
                 results.insert(result, at: 0)
             }
         }
+        return successIds
     }
 
     /// 轮询命令结果直到出现终态（0.2s 间隔，最长 3s）

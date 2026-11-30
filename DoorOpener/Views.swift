@@ -207,7 +207,11 @@ struct MainView: View {
                     Button {
                         let targets = selected.isEmpty ? matches : Array(selected)
                         Task {
-                            await api.openDoors(targets)
+                            let successIds = await api.openDoors(targets)
+                            // 开门成功的自动取消勾选，失败的保留便于重试
+                            for d in targets where successIds.contains(d.id) {
+                                selected.remove(d)
+                            }
                             showResult = true
                         }
                     } label: {
