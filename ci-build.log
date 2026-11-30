@@ -1,0 +1,18 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild clean archive -project DoorOpener.xcodeproj -scheme DoorOpener -configuration Release -sdk iphoneos -archivePath build/DoorOpener.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO IPHONEOS_DEPLOYMENT_TARGET=16.0
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    IPHONEOS_DEPLOYMENT_TARGET = 16.0
+    SDKROOT = iphoneos26.5
+
+2026-11-30 05:18:21.737 xcodebuild[1343:7536] Error Domain=NSCocoaErrorDomain Code=3840 "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0." UserInfo={NSDebugDescription=JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0., NSJSONSerializationErrorIndex=0}
+2026-11-30 05:18:21.748 xcodebuild[1343:7536] Writing error result bundle to /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/ResultBundle_2026-30-11_05-18-0021.xcresult
+xcodebuild: error: Unable to read project 'DoorOpener.xcodeproj'.
+	Reason: The project ‘DoorOpener’ is damaged and cannot be opened due to a parse error. Examine the project file for invalid edits or unresolved source control conflicts.
+
+Path: /Users/runner/work/mj/mj/DoorOpener.xcodeproj
+
+
+=== xcodebuild exit code: 74 ===
