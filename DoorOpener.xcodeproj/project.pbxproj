@@ -11,6 +11,7 @@
 		C1000000000000000000002 /* DoorAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000002 /* DoorAPI.swift */; };
 		C1000000000000000000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000003 /* Models.swift */; };
 		C1000000000000000000004 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000004 /* Views.swift */; };
+		C1000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000007 /* Assets.xcassets */; };
 		C1000000000000000000006 /* doors.json in Resources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000006 /* doors.json */; };
 /* End PBXBuildFile section */
 
@@ -20,6 +21,7 @@
 		B1000000000000000000002 /* DoorAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoorAPI.swift; sourceTree = "<group>"; };
 		B1000000000000000000003 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		B1000000000000000000004 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		B1000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B1000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B1000000000000000000006 /* doors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = doors.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -51,6 +53,7 @@
 				B1000000000000000000003 /* Models.swift */,
 				B1000000000000000000004 /* Views.swift */,
 				B1000000000000000000006 /* doors.json */,
+				B1000000000000000000007 /* Assets.xcassets */,
 				B1000000000000000000005 /* Info.plist */,
 			);
 			path = DoorOpener;
@@ -122,7 +125,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C1000000000000000000006 /* doors.json in Resources */,
+				C1000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000007 /* Assets.xcassets */; };
+		C1000000000000000000006 /* doors.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -197,6 +201,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DoorOpener/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = 新开普;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -223,6 +228,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DoorOpener/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = 新开普;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
